@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* Mode sombre piloté par la classe `.dark` sur <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: #0b1120;
+}
+
+/* ---------- React Flow : nœuds UML ---------- */
+.react-flow__node-umlClass {
+  border-radius: 6px;
+}
+
+/* Points d'ancrage : visibles au survol / sélection / pendant une connexion */
+.react-flow__handle.uml-handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #6366f1;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 120ms, transform 120ms;
+}
+.dark .react-flow__handle.uml-handle {
+  background: #0f172a;
+  border-color: #818cf8;
+}
+.react-flow__node:hover .uml-handle,
+.react-flow__node.selected .uml-handle,
+.react-flow__handle.uml-handle.connectingfrom,
+.react-flow__handle.uml-handle.connectingto,
+.react-flow.connecting .uml-handle {
+  opacity: 1;
+}
+.react-flow__handle-top.uml-handle:hover { transform: translate(-50%, -50%) scale(1.35); }
+.react-flow__handle-bottom.uml-handle:hover { transform: translate(-50%, 50%) scale(1.35); }
+.react-flow__handle-left.uml-handle:hover { transform: translate(-50%, -50%) scale(1.35); }
+.react-flow__handle-right.uml-handle:hover { transform: translate(50%, -50%) scale(1.35); }
+
+/* Lien sélectionné un peu plus visible */
+.react-flow__edge.selected .react-flow__edge-path {
+  filter: drop-shadow(0 0 2px rgb(99 102 241 / 0.45));
+}
+
+/* Contrôles React Flow alignés sur le style de l'app */
+.react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
